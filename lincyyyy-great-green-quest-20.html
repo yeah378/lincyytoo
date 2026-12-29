@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d2a">
+<title>The Great Green Quest — Lincyyyyyyy</title>
+<style>
+:root{--pine:#173d2a;--forest:#28563a;--leaf:#6e9b58;--mint:#dcebcf;--lime:#c9e78b;--cream:#fffbea;--paper:#f3f0df;--ink:#243629;--muted:#70806d;--gold:#eab96e;--coral:#e9a18e;--line:#b8c9a9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{width:min(100% - 24px,900px);margin:auto;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 2px 10px;color:var(--pine);font: bold 11px monospace;letter-spacing:.12em}
+.status{color:var(--leaf)}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#80b56b;margin-right:6px}
+.progress{height:6px;border-radius:9px;background:#dbe2d1;overflow:hidden;margin-bottom:14px}.progress span{height:100%;width:5%;display:block;background:var(--leaf);transition:width .35s}
+.deck{flex:1;display:grid;place-items:center;padding:4px 0 12px}
+.slide{display:none;width:100%;min-height:600px;padding:clamp(20px,5vw,42px);background:var(--cream);border:2px solid var(--pine);border-radius:25px;box-shadow:7px 7px 0 #b7c8aa;position:relative;overflow:hidden;animation:enter .25s ease}
+.slide.active{display:flex;flex-direction:column}@keyframes enter{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide:after{content:"✳";position:absolute;right:17px;top:13px;color:#d7e3cc;font-size:28px;pointer-events:none}
+.eyebrow{font: bold 10px monospace;letter-spacing:.17em;text-transform:uppercase;color:var(--leaf)}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(42px,9vw,78px);line-height:.91;letter-spacing:-.075em;color:var(--pine);margin:14px 0}
+h2{font-size:clamp(30px,6vw,49px);line-height:.98;letter-spacing:-.06em;color:var(--pine);margin:12px 0}
+h3{color:var(--pine);margin:0 0 7px}p{font-size:14px;line-height:1.75;color:#62715f}
+.center{text-align:center;align-items:center;justify-content:center}.center p{max-width:560px}
+.scene{height:210px;width:min(100%,440px);margin:7px auto 12px;position:relative;display:grid;place-items:center}
+.halo{position:absolute;width:190px;height:160px;background:var(--mint);border-radius:48% 52% 41% 59%;transform:rotate(-8deg)}
+.hero{position:relative;z-index:1;font-size:105px;filter:drop-shadow(3px 5px 0 #173d2a20)}
+.float{position:absolute;z-index:2;font-size:29px;animation:float 3s ease-in-out infinite}.a{top:13px;left:12%}.b{right:12%;top:28px;animation-delay:.7s}.c{bottom:5px;right:23%;animation-delay:1.3s}
+@keyframes float{50%{transform:translateY(-9px) rotate(8deg)}}
+.tag{display:inline-block;background:var(--lime);color:var(--pine);padding:7px 12px;border:1.5px solid var(--pine);border-radius:6px;font:bold 10px monospace;letter-spacing:.06em;transform:rotate(-2deg)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.btn{border:2px solid var(--pine);border-radius:999px;background:var(--pine);color:white;padding:12px 20px;font-size:13px;font-weight:900;box-shadow:3px 3px 0 #b4c6a5}
+.btn.light{background:var(--mint);color:var(--pine)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #b4c6a5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.tile{background:#f0f5e9;border:1.5px solid #cbd9c1;border-radius:15px;padding:13px}.tile .ico{font-size:28px}.tile h3{font-size:12px;text-transform:uppercase;margin:7px 0 4px}.tile p{font-size:12px;line-height:1.5;margin:0}
+.choices{display:grid;gap:9px;margin:12px 0}.choice{width:100%;border:1.5px solid #c3d3b8;border-radius:12px;padding:12px 14px;text-align:left;background:#f1f5e9;color:var(--pine);font-weight:800;font-size:13px}.choice:hover,.choice.selected{background:var(--lime);border-color:var(--pine)}
+.feedback{min-height:26px;color:var(--forest);font-size:13px;font-weight:800;margin:5px 0}
+.paper-note{background:#eaf1e1;border:1.5px dashed #9fb792;border-radius:17px;padding:18px;margin:9px 0}
+.map{border:1.5px solid #c6d5bb;border-radius:17px;background:#eef4e7;padding:13px;margin:12px 0}
+.mapline{display:flex;align-items:center;justify-content:space-around;gap:5px;font-size:24px}.mapline span{font-size:10px;color:var(--muted);font-weight:bold}
+.daisy{background:var(--mint);border-radius:20px;padding:18px;text-align:center}.dog{font-size:92px;line-height:1.25}
+.letter{background:#fffdf3;border:1px solid #e5dfc8;border-radius:12px;padding:clamp(16px,4vw,28px);box-shadow:inset 0 0 0 5px #f8f3df}
+.letter p{color:#566753}.signature{color:var(--pine);font-weight:900;margin-top:18px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0 15px}.nav{background:var(--pine);border:0;border-radius:999px;padding:11px 17px;color:white;font-weight:900}.nav:disabled{opacity:.35;cursor:not-allowed}.count{font: bold 11px monospace;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding-bottom:18px}.dots button{width:7px;height:7px;border:0;border-radius:50%;background:#bfccb7;padding:0}.dots button.active{background:var(--pine);transform:scale(1.45)}
+@media(max-width:560px){.slide{min-height:620px;padding:21px 18px}.scene{height:175px}.hero{font-size:91px}.halo{width:165px;height:138px}.grid{gap:8px}.tile{padding:10px}}
+</style></head>
+<body><div class="app">
+<header><div>✳ THE GREAT GREEN QUEST</div><div class="status">ADVENTURE MODE</div></header>
+<div class="progress"><span id="bar"></span></div>
+<main class="deck">
+<!-- WORLD 1: THE LOST MAP -->
+<section class="slide active center">
+<div class="tag">A NEW ADVENTURE BEGINS</div>
+<div class="scene"><div class="halo"></div><span class="float a">✦</span><span class="float b">🍃</span><span class="float c">🧭</span><div class="hero">🐸</div></div>
+<div class="eyebrow">WORLD 01 · THE LOST MAP</div>
+<h1>HEY,<br>LINCYYYYYYY!</h1>
+<p>A tiny explorer has left a map somewhere in this green little world. There are puzzles to solve, places to discover, and a few surprises along the way.</p>
+<div class="row"><button class="btn" onclick="go(1)">START THE ADVENTURE →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 01 · MISSION 01</div><h2>THE MYSTERY MAP</h2>
+<p>At the edge of a quiet forest, a little frog finds a folded map. Three symbols are drawn on it. Which one should be followed first?</p>
+<div class="scene"><div class="halo"></div><span class="float a">🌳</span><span class="float b">❔</span><div class="hero">🗺️</div></div>
+<div class="choices"><button class="choice" onclick="pick(this,'m1','The tiny star glows. A path appears between the trees! ⭐')">A tiny star ⭐</button><button class="choice" onclick="pick(this,'m1','The cloud drifts away. No path yet — try another symbol! ☁️')">A sleepy cloud ☁️</button><button class="choice" onclick="pick(this,'m1','The little fish belongs in the river. Maybe another clue is waiting! 🐟')">A little fish 🐟</button></div><div class="feedback" id="m1"></div>
+<div class="row"><button class="btn" onclick="go(2)">NEXT →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 01 · MISSION 02</div><h2>PACK THE BACKPACK</h2><p>The trail could take all afternoon. Pick the most useful things to bring along.</p>
+<div class="grid"><div class="tile"><div class="ico">🧭</div><h3>Compass</h3><p>So the path stays easy to follow.</p></div><div class="tile"><div class="ico">💧</div><h3>Water</h3><p>A good adventure needs water breaks.</p></div><div class="tile"><div class="ico">🍎</div><h3>Snack</h3><p>For the little energy boost.</p></div><div class="tile"><div class="ico">🔦</div><h3>Flashlight</h3><p>Just in case the trail gets dark.</p></div></div>
+<div class="paper-note"><b>PACKING TIP</b><p style="margin:5px 0 0">A prepared explorer is a happy explorer. No need to rush; the best adventures leave room to look around.</p></div>
+<div class="row"><button class="btn" onclick="go(3)">NEXT →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 01 · MISSION 03</div><h2>THE FOREST RIDDLE</h2><p>It has a face and two hands, but no arms or legs. What is it?</p>
+<div class="scene" style="height:145px"><div class="halo"></div><span class="float a">🍄</span><span class="float b">✨</span><div class="hero">🕰️</div></div>
+<div class="choices"><button class="choice" onclick="riddle(this,false)">A. A mushroom</button><button class="choice" onclick="riddle(this,true)">B. A clock</button><button class="choice" onclick="riddle(this,false)">C. A robot</button></div><div class="feedback" id="riddle"></div>
+<div class="row"><button class="btn" onclick="go(4)">NEXT →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 01 · CAMPFIRE STOP</div><div class="scene"><div class="halo"></div><span class="float a">🌙</span><span class="float b">✨</span><div class="hero">🏕️</div></div>
+<h2>A LITTLE PAUSE, LINCYYYYYYY</h2>
+<div class="paper-note"><p>Before the next part of the journey, here's a small reminder: curiosity can take someone to wonderful places. Keep asking how things work, keep trying ideas, and keep finding joy in the things that make a day interesting.</p><p>There is no need to have everything figured out already. One little discovery at a time is more than enough. 🌿</p></div>
+<div class="row"><button class="btn" onclick="go(5)">ENTER WORLD 02 →</button></div>
+</section>
+<!-- WORLD 2: THE GADGET LAB -->
+<section class="slide center">
+<div class="tag">WORLD 02 · THE GADGET LAB</div><div class="scene"><div class="halo"></div><span class="float a">⚙️</span><span class="float b">💡</span><div class="hero">🤖</div></div>
+<h2>WELCOME TO THE GADGET LAB</h2><p>A tiny workshop is hidden behind the forest. Wires, tools, computer parts, and a mysterious machine are waiting for a clever builder.</p>
+<div class="paper-note"><b>MISSION:</b><br><span style="font-size:12px;color:var(--muted)">Repair the little helper bot and power up the lab.</span></div>
+<div class="row"><button class="btn" onclick="go(6)">OPEN THE LAB →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 02 · MISSION 01</div><h2>FIX THE ROBOT</h2><p>The robot's screen is blank. Which component is often called the brain of a computer?</p>
+<div class="scene"><div class="halo"></div><span class="float a">🔧</span><span class="float b">⚡</span><div class="hero">🤖</div></div>
+<div class="choices"><button class="choice" onclick="tech(this,false)">A. The keyboard</button><button class="choice" onclick="tech(this,true)">B. The CPU</button><button class="choice" onclick="tech(this,false)">C. The speaker</button></div><div class="feedback" id="tech"></div>
+<div class="row"><button class="btn" onclick="go(7)">NEXT →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 02 · MISSION 02</div><h2>BUILD A MINI GADGET</h2><p>Choose the gadget the workshop should build first.</p>
+<div class="choices"><button class="choice" onclick="pick(this,'build','A pocket-sized music player. A soundtrack for every adventure! 🎵')">🎵 A tiny music player</button><button class="choice" onclick="pick(this,'build','A little rover that explores the garden. Excellent choice! 🤖')">🤖 A mini exploring robot</button><button class="choice" onclick="pick(this,'build','A clever desk lamp with adjustable light. Bright idea! 💡')">💡 A smart desk lamp</button></div><div class="feedback" id="build"></div>
+<div class="paper-note"><p>Every great invention begins with an idea. The fun part is testing it, learning from it, and making it better.</p></div>
+<div class="row"><button class="btn" onclick="go(8)">NEXT →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 02 · MISSION 03</div><h2>POWER THE MACHINE</h2><p>The machine needs a simple code. Complete the pattern:</p>
+<div class="paper-note" style="text-align:center;font-size:27px;color:var(--pine);font-weight:900">2 · 4 · 6 · 8 · ?</div>
+<div class="choices"><button class="choice" onclick="pick(this,'code','Almost! The numbers go up by two each time. Try once more.')">A. 9</button><button class="choice" onclick="pick(this,'code','YES! The machine is humming again. The answer is 10! ⚡')">B. 10</button><button class="choice" onclick="pick(this,'code','A little too big. Add two to eight and try again!')">C. 12</button></div><div class="feedback" id="code"></div>
+<div class="row"><button class="btn" onclick="go(9)">NEXT →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 02 · WORKSHOP BREAK</div><div class="scene"><div class="halo"></div><span class="float a">🎧</span><span class="float b">⚙️</span><div class="hero">🎸</div></div>
+<h2>KEEP MAKING COOL THINGS, LINCYYYYYYY</h2>
+<div class="paper-note"><p>There is something special about someone who enjoys learning how things work — whether it's a computer, a gadget, or a new instrument. That kind of curiosity can grow into so many possibilities.</p><p>Hopefully the engineering journey ahead brings exciting projects, satisfying little breakthroughs, and plenty of moments that make all the effort worth it. Keep that spark alive. 💚</p></div>
+<div class="row"><button class="btn" onclick="go(10)">ENTER WORLD 03 →</button></div>
+</section>
+<!-- WORLD 3: WILD TRAILS -->
+<section class="slide center">
+<div class="tag">WORLD 03 · WILD TRAILS</div><div class="scene"><div class="halo"></div><span class="float a">🦋</span><span class="float b">🌲</span><div class="hero">🦊</div></div>
+<h2>THE GREAT OUTDOORS</h2><p>The workshop door opens to a wide green valley. There are trails to explore, animals to spot, and a very familiar little friend somewhere nearby.</p>
+<div class="map"><div class="mapline">🏡 <span>TRAIL</span> 🌲 <span>RIVER</span> 🏞️ <span>MEADOW</span> 🌼</div></div>
+<div class="row"><button class="btn" onclick="go(11)">FOLLOW THE TRAIL →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 03 · MISSION 01</div><h2>WHO LEFT THESE TRACKS?</h2><p>Small paw prints lead across the soft ground. Which animal might have made them?</p>
+<div class="scene"><div class="halo"></div><span class="float a">🐾</span><span class="float b">🌿</span><div class="hero">🐕</div></div>
+<div class="choices"><button class="choice" onclick="pick(this,'tracks','A bird leaves footprints too, but these little paw marks suggest a four-legged friend!')">A. A bird 🐦</button><button class="choice" onclick="pick(this,'tracks','That is a good guess! These look like little dog paw prints. 🐶')">B. A dog 🐶</button><button class="choice" onclick="pick(this,'tracks','A fish would leave a very different trail. Keep looking! 🐟')">C. A fish 🐟</button></div><div class="feedback" id="tracks"></div>
+<div class="row"><button class="btn" onclick="go(12)">NEXT →</button></div></section>
+<section class="slide">
+<div class="eyebrow">WORLD 03 · MISSION 02</div><h2>THE QUIET RIVER</h2><p>A little sign says: “Leave the place as lovely as it was found.” What is the best way to enjoy this spot?</p>
+<div class="choices"><button class="choice" onclick="pick(this,'river','Exactly. Nature is best enjoyed when its home stays safe and clean. 🌱')">Look around, take memories, and leave no litter.</button><button class="choice" onclick="pick(this,'river','That would disturb the little home of the animals. Choose a gentler adventure.')">Take plants and stones as souvenirs.</button><button class="choice" onclick="pick(this,'river','Wild animals need their space. Watching quietly is kinder.')">Chase the animals for a closer look.</button></div><div class="feedback" id="river"></div>
+<div class="row"><button class="btn" onclick="go(13)">NEXT →</button></div></section>
+<section class="slide">
+<div class="eyebrow">WORLD 03 · MISSION 03</div><h2>FIND THE HIDDEN DAISY</h2><p>A familiar bark comes from somewhere in the meadow. Where should the explorer look?</p>
+<div class="scene" style="height:140px"><div class="halo"></div><span class="float a">🌼</span><span class="float b">🐾</span><div class="hero">🌳</div></div>
+<div class="choices"><button class="choice" onclick="daisy(this,'Just a butterfly fluttering by. Daisy is still hiding! 🦋')">Behind the flower patch 🌼</button><button class="choice" onclick="daisy(this,'A rustle in the grass… but no Daisy yet! 🌿')">Under the leafy bush 🍃</button><button class="choice" onclick="daisy(this,'DAISY FOUND! 🐶 The little explorer has been waiting for a friend!')">Beside the picnic blanket 🧺</button></div><div class="feedback" id="daisy"></div>
+<div class="row"><button class="btn" onclick="go(14)">NEXT →</button></div></section>
+<section class="slide">
+<div class="eyebrow">WORLD 03 · SUNNY MEADOW BREAK</div><div class="scene"><div class="halo"></div><span class="float a">🌼</span><span class="float b">🐾</span><div class="hero">🐶</div></div>
+<h2>DAISY MAKES THE DAY BETTER</h2>
+<div class="paper-note"><p>Some of the best memories are made during the simplest moments: a walk outside, a silly game, or a happy dog greeting someone at the door.</p><p>Hope Daisy keeps filling ordinary days with little reasons to smile, and that there are many more sunny walks and lovely memories ahead. Give that good dog a friendly hello, Lincyyyyyyy. 🐾</p></div>
+<div class="row"><button class="btn" onclick="go(15)">ENTER WORLD 04 →</button></div>
+</section>
+<!-- WORLD 4: THE LAST LEVEL -->
+<section class="slide center">
+<div class="tag">WORLD 04 · THE LAST LEVEL</div><div class="scene"><div class="halo"></div><span class="float a">🎮</span><span class="float b">⭐</span><div class="hero">🛹</div></div>
+<h2>THE ARCADE AFTER DARK</h2><p>The trail ends at a little retro arcade. Music is playing, the lights are glowing, and one final set of challenges is waiting.</p>
+<div class="paper-note"><b>FINAL QUEST</b><br><span style="font-size:12px;color:var(--muted)">Pick the soundtrack, collect a few good vibes, and unlock the final message.</span></div>
+<div class="row"><button class="btn" onclick="go(16)">ENTER THE ARCADE →</button></div>
+</section>
+<section class="slide">
+<div class="eyebrow">WORLD 04 · MISSION 01</div><h2>CHOOSE THE SOUNDTRACK</h2><p>Every adventure needs a soundtrack. Which one fits this final level?</p>
+<div class="scene" style="height:145px"><div class="halo"></div><span class="float a">♫</span><span class="float b">🎧</span><div class="hero">🎸</div></div>
+<div class="choices"><button class="choice" onclick="pick(this,'song','Loud guitars and skate-video energy. The arcade approves! 🎸')">Pop-punk and loud guitars</button><button class="choice" onclick="pick(this,'song','A calm indie soundtrack for the evening lights. 🌙')">Indie and mellow sounds</button><button class="choice" onclick="pick(this,'song','Electronic beats for a futuristic final level. 💿')">Electronic and synth sounds</button><button class="choice" onclick="pick(this,'song','Acoustic music under the stars. A lovely choice. 🌿')">Acoustic and laid-back music</button></div><div class="feedback" id="song"></div>
+<div class="row"><button class="btn" onclick="go(17)">NEXT →</button></div></section>
+<section class="slide">
+<div class="eyebrow">WORLD 04 · MISSION 02</div><h2>THE SNACK CHECKPOINT</h2><p>A long adventure calls for a very important snack break. Choose the winning treat.</p>
+<div class="choices"><button class="choice" onclick="pick(this,'snack','A proper meal for a proper adventurer. 🍔')">🍔 A big burger</button><button class="choice" onclick="pick(this,'snack','A snack stash worthy of a champion. 🍿')">🍿 A mountain of snacks</button><button class="choice" onclick="pick(this,'snack','A sweet ending to a long quest. 🍦')">🍦 Something sweet</button><button class="choice" onclick="pick(this,'snack','The ultimate answer: a little bit of everything. 🍕')">🍕 All of the above</button></div><div class="feedback" id="snack"></div>
+<div class="row"><button class="btn" onclick="go(18)">NEXT →</button></div></section>
+<section class="slide">
+<div class="eyebrow">WORLD 04 · FINAL BONUS</div><div class="scene"><div class="halo"></div><span class="float a">💚</span><span class="float b">✨</span><div class="hero">🎁</div></div>
+<h2>A SMALL THING TO REMEMBER</h2>
+<div class="paper-note"><p>Lincyyyyyyy, keep making time for the things that make life feel like yours: music, new ideas, good food, the outdoors, a fun game, and moments with Daisy.</p><p>There are so many things still waiting to be discovered. Hopefully the next chapter brings kind people, exciting opportunities, and plenty of reasons to feel proud of the progress being made.</p></div>
+<div class="row"><button class="btn" onclick="go(19)">UNLOCK THE FINAL PAGE →</button></div></section>
+<section class="slide">
+<div class="eyebrow">WORLD 04 · THE FINAL LETTER</div><h2>FOR LINCYYYYYYY</h2>
+<div class="letter">
+<p>Well, the whole adventure has finally reached its last page. This little world was made around the things that make your days interesting — games, gadgets, music, engineering, nature, working out, good food, and of course, Daisy.</p>
+<p>Hopefully the year ahead brings exciting things. May engineering be full of ideas worth chasing, projects that make you curious, and moments when everything finally clicks. May music keep making ordinary days better, and may there always be a new place, new skill, or new little adventure to look forward to.</p>
+<p>Most of all, remember to enjoy the journey while it happens. There is no perfect timeline and no need to have every answer right away. Keep learning, keep creating, keep exploring, and keep being wonderfully curious.</p>
+<p>Thank you for being part of this little adventure, Lincyyyyyyy. Hope this made the day a little brighter. 💚</p>
+<div class="signature">THE END — OR JUST THE START OF ANOTHER QUEST. ✳</div>
+</div>
+<div class="row"><button class="btn light" onclick="go(0)">↶ PLAY THE ADVENTURE AGAIN</button></div>
+</section>
+</main>
+<footer><button class="nav" id="back" onclick="go(index-1)" disabled>← BACK</button><div class="count" id="count">01 / 20</div><button class="nav" id="next" onclick="go(index+1)">NEXT →</button></footer>
+<div class="dots" id="dots"></div>
+</div>
+<script>
+let index=0;const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
+slides.forEach((s,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Slide '+(i+1));d.onclick=()=>go(i);dots.appendChild(d)});
+function go(n){if(n<0||n>=slides.length)return;slides[index].classList.remove('active');index=n;slides[index].classList.add('active');document.getElementById('bar').style.width=((index+1)/20*100)+'%';document.getElementById('count').textContent=String(index+1).padStart(2,'0')+' / 20';document.getElementById('back').disabled=index===0;document.getElementById('next').disabled=index===19;document.getElementById('next').textContent=index===19?'DONE':'NEXT →';dots.querySelectorAll('button').forEach((d,i)=>d.classList.toggle('active',i===index));}
+function pick(btn,id,msg){btn.parentElement.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');document.getElementById(id).textContent=msg}
+function riddle(btn,ok){pick(btn,'riddle',ok?'Correct! A clock has a face and two hands. Nicely solved! 🕰️':'Not quite! Think of something that tells the time.')}
+function tech(btn,ok){pick(btn,'tech',ok?'Correct! The CPU processes instructions and helps the computer run. 🤖':'Try again! Think of the Central Processing Unit.')}
+function daisy(btn,msg){pick(btn,'daisy',msg)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)});
+go(0);
+</script></body></html>
